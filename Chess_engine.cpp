@@ -4,6 +4,13 @@
 #include <math.h>
 #define U64 unsigned long long
 
+U64 king_attack[64];
+U64 queen_attack[64];
+U64 bishop_attack[64];
+U64 knight_attack[64];
+U64 rook_attack[64];
+U64 pawn_attack[2][64];
+
 class Piece{
 public:
     U64 King = 0;
@@ -12,33 +19,79 @@ public:
     U64 Bishop = 0;
     U64 Knight = 0;
     U64 Pawn = 0;
-    bool get_bit(U64 square, U64 select_p){
-       return (select_p & (1 << square)); 
+    bool get_bit(int square, U64 &select_p){
+       return (select_p & (1ULL << square)); 
     }
-    void add_bit(U64 square, U64 select_p){
-        select_p = (1 << square);
+    void add_bit(int square, U64 &select_p){
+        select_p |= (1ULL << square);
     }
-    void del_bit(U64 square, U64 select_p){
-        (get_bit(square, select_p)) ? select_p ^= (1 << square) : 0ULL;
+    void del_bit(int square, U64 &select_p){
+        (get_bit(square, select_p)) ? select_p ^= (1ULL << square) : 0ULL;
     }
 };
 
 void bitboard(U64 board){
     std::cout << "  a b c d e f g h" << std:: endl;
     for(int i = 0; i < 8; i++){
-        std::cout << i + 1 << " ";
+        std::cout << 8 - i << " ";
         for(int j = 0; j < 8; j++){
             int square = (i * 8) + j;
-            std::cout << (board & (1 << square)) << " ";
+            std::cout << ((board & (1ULL << square)) ? 1 : 0) << " ";
         }
         std::cout << std::endl;
     }
+}
+/*
+  a b c d e f g h
+8 0 0 0 0 0 0 0 0 
+7 0 0 0 0 0 0 0 0 
+6 0 0 0 0 0 0 0 0 
+5 0 0 0 0 0 0 0 0 
+4 0 0 0 0 0 0 0 0 
+3 0 0 0 0 0 0 0 0 
+2 0 0 0 0 0 0 0 0 
+1 0 0 0 0 0 0 0 0
+*/
+void attack_pos_king(){
+    for(int i = 0; i < 64; i++){
+        U64 square_pos_p = (1ULL << i);
+        if(square_pos_p >> 1ULL && i % 8 != 0) king_attack[i] |= (square_pos_p >> 1ULL);
+        if(square_pos_p >> 9ULL && i % 8 != 0) king_attack[i] |= (square_pos_p >> 9ULL);
+        king_attack[i] |= (square_pos_p >> 8ULL);
+        if(square_pos_p >> 7ULL && (i + 1) % 8 != 0) king_attack[i] |= (square_pos_p >> 7ULL);
+        if((i + 1) % 8 != 0) king_attack[i] |= (square_pos_p << 1ULL);
+        if((i + 1) % 8 != 0) king_attack[i] |= (square_pos_p << 9ULL);
+        if(i < 56) king_attack[i] |= (square_pos_p << 8ULL);
+        if(i % 8 != 0) king_attack[i] |= (square_pos_p << 7ULL); 
+    }
+}
+
+void attack_pos_pawn(){
+    for(int i = 0; i < 56; i++){
+        U64 square_pos_p = (1ULL << i);
+        if(square_pos_p >> 9ULL && i % 8 != 0) pawn_attack[0][i] |= (square_pos_p >> 9ULL);
+        // pawn_attack[0][i] |= (square_pos_p >> 8ULL);
+        if(square_pos_p >> 7ULL && (i + 1) % 8 != 0) pawn_attack[0][i] |= (square_pos_p >> 7ULL);
+        // if(i >= 48 && i <= 55) pawn_attack[0][i] |= (square_pos_p >> 16ULL);
+    }
+    for(int i = 8; i < 64; i++){
+        U64 square_pos_p = (1ULL << i);
+        // if((i + 1) % 8 != 0) pawn_attack[1][i] |= (square_pos_p << 1ULL);
+        if((i + 1) % 8 != 0) pawn_attack[1][i] |= (square_pos_p << 9ULL);
+        // if(i < 56) pawn_attack[1][i] |= (square_pos_p << 8ULL);
+        if(i % 8 != 0) pawn_attack[1][i] |= (square_pos_p << 7ULL); 
+    }
+}
+
+void attack_pos_knight(){
     
 }
 
 int main(){
     Piece white_p, black_p;
-
-    bitboard(white_p.Queen);
+    white_p.add_bit(1, white_p.King);
+    // bitboard(white_p.King);
+    std::cout << "bitboard with attacks" << std::endl;
+    attack_pos_knight();
     return 0;
 }
