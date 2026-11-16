@@ -87,21 +87,44 @@ void attack_pos_knight(){
     for(int i = 0; i < 64; i++){
         U64 square_pos_p = (1ULL << i);
         int col = i / 8;
-        int row = i % 8;
         if((i - 17) / 8 + 2 == col) knight_attack[i] |= (square_pos_p >> 17ULL);
         if((i - 10) / 8 + 1 == col) knight_attack[i] |= (square_pos_p >> 10ULL);
-        if((i - 6) / 8 + 1 == col)knight_attack[i] |= (square_pos_p >> 6ULL);
-        if((i - 15) / 8 + 2 == col)knight_attack[i] |= (square_pos_p >> 15ULL);
+        if((i - 6) / 8 + 1 == col) knight_attack[i] |= (square_pos_p >> 6ULL);
+        if((i - 15) / 8 + 2 == col) knight_attack[i] |= (square_pos_p >> 15ULL);
         if((i + 10) / 8 - 1 == col) knight_attack[i] |= (square_pos_p << 10ULL);
         if((i + 17) / 8 - 2 == col) knight_attack[i] |= (square_pos_p << 17ULL);
-        if((i + 6) / 8 - 1 == col)knight_attack[i] |= (square_pos_p << 6ULL);
-        if((i + 15) / 8 - 2 == col)knight_attack[i] |= (square_pos_p << 15ULL);
-        
+        if((i + 6) / 8 - 1 == col) knight_attack[i] |= (square_pos_p << 6ULL);
+        if((i + 15) / 8 - 2 == col) knight_attack[i] |= (square_pos_p << 15ULL);
     }
-    // for(int i = 0; i < 64; i++){
-    //     knight_attack[i] |= ((1ULL << i));
-    //     bitboard(knight_attack[i]);
-    // }
+}
+
+void attack_pos_bishop(){
+    for(int i = 0; i < 64; i++){
+        int j = i - 9, last = i % 8;
+        while(j >= 0 && last > j % 8){
+            bishop_attack[i] |= (1ULL << j);
+            last = j % 8;
+            j -= 9; 
+        }
+        j = i - 7, last = 0;
+        while(j >= 0 && last < j % 8){
+            bishop_attack[i] |= (1ULL << j);
+            last = j % 8;
+            j -= 7;
+        }
+        j = i + 9, last = 0;
+        while(j < 64 && last < j % 8){
+            bishop_attack[i] |= (1ULL << j);
+            last = j % 8;
+            j += 9; 
+        }
+        j = i + 7, last = i % 8;
+        while(j < 64 && last > j % 8){
+            bishop_attack[i] |= (1ULL << j);
+            last = j % 8;
+            j += 7;
+        }
+    }
 }
 
 int main(){
@@ -110,6 +133,6 @@ int main(){
     // white_p.add_bit(18, white_p.Knight);
     // bitboard(white_p.Knight);
     std::cout << "bitboard with attacks" << std::endl;
-    attack_pos_knight();
+    attack_pos_bishop();
     return 0;
 }
