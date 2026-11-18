@@ -127,12 +127,37 @@ void attack_pos_bishop(){
     }
 }
 
+void attack_pos_rook(){
+    for(int i = 0; i < 64; i++){
+        int j = i - 8;
+        while(j >= 0){
+            rook_attack[i] |= (1ULL << j);
+            j -= 8;
+        }
+        j = i + 8;
+        while(j < 64){
+            rook_attack[i] |= (1ULL << j);
+            j += 8;
+        }
+        j = i - 1;
+        while(j / 8 == i / 8){
+            rook_attack[i] |= (1ULL << j);
+            j--;
+        }
+        j = i + 1;
+        while(j / 8 == i / 8){
+            rook_attack[i] |= (1ULL << j);
+            j++;
+        }
+    }
+}
+
 int main(){
     Piece white_p, black_p;
     white_p.add_bit(1, white_p.King);
     // white_p.add_bit(18, white_p.Knight);
     // bitboard(white_p.Knight);
     std::cout << "bitboard with attacks" << std::endl;
-    attack_pos_bishop();
+    attack_pos_queen();
     return 0;
 }
