@@ -152,6 +152,58 @@ void attack_pos_rook(){
     }
 }
 
+void attack_pos_queen(){
+    for(int i = 0; i < 64; i++){
+        int j = i - 9, last = i % 8;
+        // attacking positions on diagonal
+        while(j >= 0 && last > j % 8){
+            queen_attack[i] |= (1ULL << j);
+            last = j % 8;
+            j -= 9; 
+        }
+        j = i - 7, last = 0;
+        while(j >= 0 && last < j % 8){
+            queen_attack[i] |= (1ULL << j);
+            last = j % 8;
+            j -= 7;
+        }
+        j = i + 9, last = 0;
+        while(j < 64 && last < j % 8){
+            queen_attack[i] |= (1ULL << j);
+            last = j % 8;
+            j += 9; 
+        }
+        j = i + 7, last = i % 8;
+        while(j < 64 && last > j % 8){
+            queen_attack[i] |= (1ULL << j);
+            last = j % 8;
+            j += 7;
+        }
+        // attacking position on vertical and gorizontal
+        j = i - 8;
+        while(j >= 0){
+            queen_attack[i] |= (1ULL << j);
+            j -= 8;
+        }
+        j = i + 8;
+        while(j < 64){
+            queen_attack[i] |= (1ULL << j);
+            j += 8;
+        }
+        j = i - 1;
+        while(j / 8 == i / 8){
+            queen_attack[i] |= (1ULL << j);
+            j--;
+        }
+        j = i + 1;
+        while(j / 8 == i / 8){
+            queen_attack[i] |= (1ULL << j);
+            j++;
+        }
+        bitboard(queen_attack[i]);
+    }
+}
+
 int main(){
     Piece white_p, black_p;
     white_p.add_bit(1, white_p.King);
