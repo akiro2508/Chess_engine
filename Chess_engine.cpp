@@ -11,6 +11,8 @@ U64 knight_attack[64];
 U64 rook_attack[64];
 U64 pawn_attack[2][64];
 
+U64 bitboards[3];
+
 class Piece{
 public:
     U64 King = 0;
@@ -157,7 +159,6 @@ void attack_pos_rook(){
 void attack_pos_queen(){
     for(int i = 0; i < 64; i++){
         queen_attack[i] = bishop_attack[i] | rook_attack[i];
-        bitboard(queen_attack[i]);
     }
 }
 
@@ -188,14 +189,38 @@ U64 get_both_occupancy(Piece &white_p, Piece &black_p){
     return get_black_occupancy(black_p) | get_white_occupancy(white_p);
 }
 
+U64 check_pos_white_bishop(Piece &white_p, Piece &black_p){
+    U64 position_bishops[64];
+    for(int i = 0; i < 64; i++){
+        position_bishops[i] = 0ULL;
+    }
+    int count_bishops = 0;
+    for(int i = 0; i < 64; i++){
+        U64 square_pos = (1ULL << i);
+        if(white_p.Bishop & square_pos){
+            position_bishops[count_bishops] = i;
+            count_bishops++;
+        }
+    }
+    for(int i = 0; i < count_bishops; i++){
+        U64 actual_bishop_moves = bishop_attack[position_bishops[i]];
+        actual_bishop_moves &= ~bitboards[3];
+    } 
+    return 0;
+}
+
 int main(){
     Piece white_p, black_p;
     board_start_positions(white_p, black_p);
-    // attack_pos_king();
-    // attack_pos_pawn();
-    // attack_pos_knight();
-    // attack_pos_bishop();
-    // attack_pos_rook();
-    // attack_pos_queen();
+    bitboards[0] = get_white_occupancy(white_p);
+    bitboards[1] = get_black_occupancy(black_p);
+    bitboards[2] = get_both_occupancy(white_p, black_p);
+    attack_pos_king();
+    attack_pos_pawn();
+    attack_pos_knight();
+    attack_pos_bishop();
+    attack_pos_rook();
+    attack_pos_queen();
+    check_pos_white_bishop(white_p, black_p);
     return 0;
 }
