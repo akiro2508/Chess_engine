@@ -100,8 +100,6 @@ void attack_pos_knight(){
     }
 }
 
-
-
 void attack_pos_bishop(){
     for(int i = 0; i < 64; i++){
         int j = i - 9, last = i % 8;
@@ -129,6 +127,45 @@ void attack_pos_bishop(){
             j += 7;
         }
     }
+}
+
+U64 delete_pos_bishop(int square_pos, U64 actual_moves_bishop){
+    int j = square_pos - 9, last = square_pos % 8;
+    bool flag = false;
+    while(j >= 0 && last > j % 8){
+        if(flag) actual_moves_bishop ^= (1ULL << j);   
+        if(!(actual_moves_bishop & (1ULL << j))) flag = true;
+        last = j % 8;
+        j -= 9; 
+    }
+    j = square_pos - 7, last = 0;
+    flag = false;
+    while(j >= 0 && last < j % 8){
+        if(flag) actual_moves_bishop ^= (1ULL << j);   
+        if(!(actual_moves_bishop & (1ULL << j))) flag = true;
+        last = j % 8;
+        j -= 7;
+    }
+    j = square_pos + 9, last = 0;
+    flag = false;
+    while(j < 64 && last < j % 8){
+        if(flag) actual_moves_bishop ^= (1ULL << j);   
+        if(!(actual_moves_bishop & (1ULL << j))) flag = true;
+        last = j % 8;
+        j += 9; 
+    }
+    j = square_pos + 7, last = square_pos % 8;
+    flag = false;
+    while(j < 64 && last > j % 8){
+        if(flag) actual_moves_bishop ^= (1ULL << j);   
+        if(!(actual_moves_bishop & (1ULL << j))) flag = true;
+        last = j % 8;
+        j += 7;
+    }
+    std::cout << "actual_moves_bishop" << std::endl;
+    bitboard(actual_moves_bishop);
+    std::cout << "-------------------" << std::endl;
+    return actual_moves_bishop;
 }
 
 void attack_pos_rook(){
@@ -163,18 +200,18 @@ void attack_pos_queen(){
 }
 
 void board_start_positions(Piece &white_p, Piece &black_p){
-    white_p.Pawn   = 0x000000000000FF00ULL; 
-    white_p.Knight = 0x0000000000000042ULL; 
-    white_p.Bishop = 0x0000000000000024ULL; 
-    white_p.Rook   = 0x0000000000000081ULL; 
-    white_p.Queen  = 0x0000000000000008ULL; 
-    white_p.King   = 0x0000000000000010ULL;
-    black_p.Pawn   = 0x00FF000000000000ULL; 
-    black_p.Knight = 0x4200000000000000ULL; 
-    black_p.Bishop = 0x2400000000000000ULL; 
-    black_p.Rook   = 0x8100000000000000ULL; 
-    black_p.Queen  = 0x0800000000000000ULL; 
-    black_p.King   = 0x1000000000000000ULL;
+    black_p.Pawn   = 0x000000000000FF00ULL; 
+    black_p.Knight = 0x0000000000000042ULL; 
+    black_p.Bishop = 0x0000000000000024ULL; 
+    black_p.Rook   = 0x0000000000000081ULL; 
+    black_p.Queen  = 0x0000000000000008ULL; 
+    black_p.King   = 0x0000000000000010ULL;
+    white_p.Pawn   = 0x00FF000000000000ULL; 
+    white_p.Knight = 0x4200000000000000ULL; 
+    white_p.Bishop = 0x2400000000000000ULL; 
+    white_p.Rook   = 0x8100000000000000ULL; 
+    white_p.Queen  = 0x0800000000000000ULL; 
+    white_p.King   = 0x1000000000000000ULL;
 }
 
 U64 get_white_occupancy(Piece &white_p){
@@ -189,7 +226,7 @@ U64 get_both_occupancy(Piece &white_p, Piece &black_p){
     return get_black_occupancy(black_p) | get_white_occupancy(white_p);
 }
 
-U64 check_pos_white_bishop(Piece &white_p, Piece &black_p){
+U64 check_pos_white_bishop(Piece &white_p){
     U64 position_bishops[64];
     for(int i = 0; i < 64; i++){
         position_bishops[i] = 0ULL;
@@ -204,8 +241,11 @@ U64 check_pos_white_bishop(Piece &white_p, Piece &black_p){
     }
     for(int i = 0; i < count_bishops; i++){
         U64 actual_bishop_moves = bishop_attack[position_bishops[i]];
-        actual_bishop_moves &= ~bitboards[3];
-    } 
+        actual_bishop_moves &= ~bitboards[2];
+        actual_bishop_moves = delete_pos_bishop(position_bishops[i], actual_bishop_moves);
+        actual_bishop_moves |= (bitboards[1] & bishop_attack[position_bishops[i]]);
+        bitboard(actual_bishop_moves);        
+    }
     return 0;
 }
 
@@ -221,6 +261,9 @@ int main(){
     attack_pos_bishop();
     attack_pos_rook();
     attack_pos_queen();
-    check_pos_white_bishop(white_p, black_p);
+    white_p.del_bit(61ULL, white_p.Bishop);
+    white_p.add_bit(44ULL, white_p.Bishop);
+    white_p.add_bit(51ULL, white_p.Bishop);
+    check_pos_white_bishop(white_p);
     return 0;
 }
