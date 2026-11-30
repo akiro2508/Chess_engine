@@ -1,6 +1,4 @@
 #include <SFML/Graphics.hpp>
-// #include "Chess_engine.cpp"
-
 int My_Game(){
     sf::RenderWindow window(sf::VideoMode(400, 400), "Chess");
     while (window.isOpen())

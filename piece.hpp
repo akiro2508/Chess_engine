@@ -24,3 +24,7 @@ void board_start_positions(Piece &white_p, Piece &black_p);
 U64 get_white_occupancy(Piece &white_p);
 U64 get_black_occupancy(Piece &black_p);
 U64 get_both_occupancy(Piece &white_p, Piece &black_p);
+void update_all_occupancy(Piece &white_p, Piece &black_p);
+
+extern U64 bitboards[3];
+void bitboard(U64 board);

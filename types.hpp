@@ -1,6 +1,5 @@
 #pragma once
 
-#include <iostream>
 #define U64 unsigned long long
 
 extern U64 king_attack[64];

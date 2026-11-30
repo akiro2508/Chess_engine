@@ -1,5 +1,8 @@
+#include <iostream>
 #include "types.hpp"
 #include "piece.hpp"
+
+U64 bitboards[3];
 
 void board_start_positions(Piece &white_p, Piece &black_p){
     black_p.Pawn   = 0x000000000000FF00ULL; 
@@ -26,4 +29,22 @@ U64 get_black_occupancy(Piece &black_p){
 
 U64 get_both_occupancy(Piece &white_p, Piece &black_p){
     return get_black_occupancy(black_p) | get_white_occupancy(white_p);
+}
+
+void update_all_occupancy(Piece &white_p, Piece &black_p){
+    bitboards[0] = get_white_occupancy(white_p);
+    bitboards[1] = get_black_occupancy(black_p);
+    bitboards[2] = get_both_occupancy(white_p, black_p);
+}
+
+void bitboard(U64 board){
+    std::cout << "  a b c d e f g h" << std:: endl;
+    for(int i = 0; i < 8; i++){
+        std::cout << 8 - i << " ";
+        for(int j = 0; j < 8; j++){
+            int square = (i * 8) + j;
+            std::cout << ((board & (1ULL << square)) ? 1 : 0) << " ";
+        }
+        std::cout << std::endl;
+    }
 }
