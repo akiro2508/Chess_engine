@@ -1,0 +1,15 @@
+# Compiled object files and temporary build artifacts
+*.o
+*.obj
+*.d
+*.tmp
+*.temp
+*.log
+
+# Keep chess binary (and .out if required)
+!chess
+!*.out
+
+# IDE / OS junk
+.DS_Store
+Thumbs.db
