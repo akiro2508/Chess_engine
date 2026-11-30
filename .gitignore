@@ -7,8 +7,8 @@
 *.log
 
 # Keep chess binary (and .out if required)
-!chess
-!*.out
+chess
+*.out
 
 # IDE / OS junk
 .DS_Store
