@@ -2,12 +2,12 @@
 #include "types.hpp"
 #include "piece.hpp"
 
-extern U64 possible_moves_bishop[64];
-extern U64 possible_moves_rook[64];
-extern U64 possible_move_queen[64];
+extern U64 possible_moves_bishop_white[64];
 extern U64 possible_moves_bishop_black[64];
+extern U64 possible_moves_rook_white[64];
 extern U64 possible_moves_rook_black[64];
-extern U64 possible_move_queen_black[64];
+extern U64 possible_moves_queen_white[64];
+extern U64 possible_moves_queen_black[64];
 
 U64 delete_pos_bishop(int square_pos, U64 actual_moves_bishop);
 void check_pos_white_bishop(Piece &white_p);
