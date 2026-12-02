@@ -8,6 +8,12 @@ extern U64 possible_moves_rook_white[64];
 extern U64 possible_moves_rook_black[64];
 extern U64 possible_moves_queen_white[64];
 extern U64 possible_moves_queen_black[64];
+extern U64 possible_moves_pawn_white[64];
+extern U64 possible_moves_pawn_black[64];
+extern U64 possible_moves_knight_white[64];
+extern U64 possible_moves_knight_black[64];
+extern U64 possible_moves_king_white[64];
+extern U64 possible_moves_king_black[64];
 
 U64 delete_pos_bishop(int square_pos, U64 actual_moves_bishop);
 void check_pos_white_bishop(Piece &white_p);
@@ -20,3 +26,7 @@ void check_pos_black_rook(Piece &black_p);
 U64 delete_pos_queen(int square_pos, U64 actual_moves_bishop);
 void check_pos_white_queen(Piece &white_p);
 void check_pos_black_queen(Piece &black_p);
+
+void check_pos_pawn();
+void check_pos_knight();
+void check_pos_king();
