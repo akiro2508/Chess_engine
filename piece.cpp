@@ -5,17 +5,18 @@
 U64 bitboards[3];
 
 void board_start_positions(Piece &white_p, Piece &black_p){
-    black_p.Pawn   = 0x000000000000FF00ULL; 
-    black_p.Knight = 0x0000000000000042ULL; 
-    black_p.Bishop = 0x0000000000000024ULL; 
-    black_p.Rook   = 0x0000000000000081ULL; 
-    black_p.Queen  = 0x0000000000000008ULL; 
+    black_p.Pawn   = 0x000000000000FF00ULL;
+    black_p.Knight = 0x0000000000000042ULL;
+    black_p.Bishop = 0x0000000000000024ULL;
+    black_p.Rook   = 0x0000000000000081ULL;
+    black_p.Queen  = 0x0000000000000008ULL;
     black_p.King   = 0x0000000000000010ULL;
-    white_p.Pawn   = 0x00FF000000000000ULL; 
-    white_p.Knight = 0x4200000000000000ULL; 
-    white_p.Bishop = 0x2400000000000000ULL; 
-    white_p.Rook   = 0x8100000000000000ULL; 
-    white_p.Queen  = 0x0800000000000000ULL; 
+
+    white_p.Pawn   = 0x00FF000000000000ULL;
+    white_p.Knight = 0x4200000000000000ULL;
+    white_p.Bishop = 0x2400000000000000ULL;
+    white_p.Rook   = 0x8100000000000000ULL;
+    white_p.Queen  = 0x0800000000000000ULL;
     white_p.King   = 0x1000000000000000ULL;
 }
 

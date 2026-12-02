@@ -1,5 +1,6 @@
 #include <iostream>
 #include "movegen.hpp"
+#include "attacks.hpp"
 
 U64 possible_moves_bishop_white[64];
 U64 possible_moves_bishop_black[64];

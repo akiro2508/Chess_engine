@@ -27,6 +27,6 @@ U64 delete_pos_queen(int square_pos, U64 actual_moves_bishop);
 void check_pos_white_queen(Piece &white_p);
 void check_pos_black_queen(Piece &black_p);
 
-void check_pos_pawn();
-void check_pos_knight();
-void check_pos_king();
+void check_pos_pawn(Piece &white_p, Piece &black_p);
+void check_pos_knight(Piece &white_p, Piece &black_p);
+void check_pos_king(Piece &white_p, Piece &black_p);
