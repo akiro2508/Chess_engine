@@ -51,9 +51,9 @@ U64 delete_pos_bishop(int square_pos, U64 actual_moves_bishop){
 }
 
 void check_pos_white_bishop(Piece &white_p){
-    U64 position_bishops[64];
+    int position_bishops[64];
     for(int i = 0; i < 64; i++){
-        position_bishops[i] = 0ULL;
+        position_bishops[i] = 0;
     }
     int count_bishops = 0;
     for(int i = 0; i < 64; i++){
@@ -68,14 +68,15 @@ void check_pos_white_bishop(Piece &white_p){
         actual_moves_bishop &= ~bitboards[2];
         actual_moves_bishop = delete_pos_bishop(position_bishops[i], actual_moves_bishop);
         actual_moves_bishop |= (bitboards[1] & bishop_attack[position_bishops[i]]);    
+        actual_moves_bishop = delete_pos_bishop(position_bishops[i], actual_moves_bishop);
         possible_moves_bishop_white[position_bishops[i]] = actual_moves_bishop;    
     }
 }
 
 void check_pos_black_bishop(Piece &black_p){
-    U64 position_bishops[64];
+    int position_bishops[64];
     for(int i = 0; i < 64; i++){
-        position_bishops[i] = 0ULL;
+        position_bishops[i] = 0;
     }
     int count_bishops = 0;
     for(int i = 0; i < 64; i++){
@@ -89,7 +90,8 @@ void check_pos_black_bishop(Piece &black_p){
         U64 actual_moves_bishop = bishop_attack[position_bishops[i]];
         actual_moves_bishop &= ~bitboards[2];
         actual_moves_bishop = delete_pos_bishop(position_bishops[i], actual_moves_bishop);
-        actual_moves_bishop |= (bitboards[0] & bishop_attack[position_bishops[i]]);    
+        actual_moves_bishop |= (bitboards[0] & bishop_attack[position_bishops[i]]);
+        actual_moves_bishop = delete_pos_bishop(position_bishops[i], actual_moves_bishop);    
         possible_moves_bishop_black[position_bishops[i]] = actual_moves_bishop;    
     }
 }
@@ -127,9 +129,9 @@ U64 delete_pos_rook(int square_pos, U64 actual_moves_rook){
 }
 
 void check_pos_white_rook(Piece &white_p){
-    U64 position_rooks[64];
+    int position_rooks[64];
     for(int i = 0; i < 64; i++){
-        position_rooks[i] = 0ULL;
+        position_rooks[i] = 0;
     }
     int count_rooks = 0;
     for(int i = 0; i < 64; i++){
@@ -143,15 +145,16 @@ void check_pos_white_rook(Piece &white_p){
         U64 actual_moves_rook = rook_attack[position_rooks[i]];
         actual_moves_rook &= ~bitboards[2];
         actual_moves_rook = delete_pos_rook(position_rooks[i], actual_moves_rook);
-        actual_moves_rook |= (bitboards[1] & rook_attack[position_rooks[i]]);    
+        actual_moves_rook |= (bitboards[1] & rook_attack[position_rooks[i]]);   
+        actual_moves_rook = delete_pos_rook(position_rooks[i], actual_moves_rook); 
         possible_moves_rook_white[position_rooks[i]] = actual_moves_rook;    
     }
 }
 
 void check_pos_black_rook(Piece &black_p){
-    U64 position_rooks[64];
+    int position_rooks[64];
     for(int i = 0; i < 64; i++){
-        position_rooks[i] = 0ULL;
+        position_rooks[i] = 0;
     }
     int count_rooks = 0;
     for(int i = 0; i < 64; i++){
@@ -166,6 +169,7 @@ void check_pos_black_rook(Piece &black_p){
         actual_moves_rook &= ~bitboards[2];
         actual_moves_rook = delete_pos_rook(position_rooks[i], actual_moves_rook);
         actual_moves_rook |= (bitboards[0] & rook_attack[position_rooks[i]]);    
+        actual_moves_rook = delete_pos_rook(position_rooks[i], actual_moves_rook);
         possible_moves_rook_black[position_rooks[i]] = actual_moves_rook;    
     }
 }
@@ -238,9 +242,9 @@ U64 delete_pos_queen(int square_pos, U64 actual_moves_queen){
 }
 
 void check_pos_white_queen(Piece &white_p){
-    U64 position_queens[64];
+    int position_queens[64];
     for(int i = 0; i < 64; i++){
-        position_queens[i] = 0ULL;
+        position_queens[i] = 0;
     }
     int count_queens = 0;
     for(int i = 0; i < 64; i++){
@@ -253,16 +257,17 @@ void check_pos_white_queen(Piece &white_p){
     for(int i = 0; i < count_queens; i++){
         U64 actual_moves_queen = queen_attack[position_queens[i]];
         actual_moves_queen &= ~bitboards[2];
-        actual_moves_queen = delete_pos_rook(position_queens[i], actual_moves_queen);
+        actual_moves_queen = delete_pos_queen(position_queens[i], actual_moves_queen);
+        actual_moves_queen = delete_pos_queen(position_queens[i], actual_moves_queen);
         actual_moves_queen |= (bitboards[1] & queen_attack[position_queens[i]]);    
         possible_moves_queen_white[position_queens[i]] = actual_moves_queen;    
     }
 }
 
 void check_pos_black_queen(Piece &black_p){
-    U64 position_queens[64];
+    int position_queens[64];
     for(int i = 0; i < 64; i++){
-        position_queens[i] = 0ULL;
+        position_queens[i] = 0;
     }
     int count_queens = 0;
     for(int i = 0; i < 64; i++){
@@ -275,17 +280,18 @@ void check_pos_black_queen(Piece &black_p){
     for(int i = 0; i < count_queens; i++){
         U64 actual_moves_queen = queen_attack[position_queens[i]];
         actual_moves_queen &= ~bitboards[2];
-        actual_moves_queen = delete_pos_rook(position_queens[i], actual_moves_queen);
-        actual_moves_queen |= (bitboards[0] & queen_attack[position_queens[i]]);    
+        actual_moves_queen = delete_pos_queen(position_queens[i], actual_moves_queen);
+        actual_moves_queen |= (bitboards[0] & queen_attack[position_queens[i]]);  
+        actual_moves_queen = delete_pos_queen(position_queens[i], actual_moves_queen);  
         possible_moves_queen_black[position_queens[i]] = actual_moves_queen;    
     }
 }
 
 void check_pos_pawn(Piece &white_p, Piece &black_p){
     // white pawns
-    U64 position_pawns[64];
+    int position_pawns[64];
     for(int i = 0; i < 64; i++){
-        position_pawns[i] = 0ULL;
+        position_pawns[i] = 0;
     }
     int count_pawns = 0;
     for(int i = 0; i < 64; i++){
@@ -302,7 +308,7 @@ void check_pos_pawn(Piece &white_p, Piece &black_p){
     }
     // black pawns
     for(int i = 0; i < 64; i++){
-        position_pawns[i] = 0ULL;
+        position_pawns[i] = 0;
     }
     count_pawns = 0;
     for(int i = 0; i < 64; i++){
@@ -315,15 +321,15 @@ void check_pos_pawn(Piece &white_p, Piece &black_p){
     for(int i = 0; i < count_pawns; i++){
         U64 actual_moves_pawn = pawn_attack[1][position_pawns[i]];
         actual_moves_pawn &= ~bitboards[1];
-        possible_moves_pawn_white[position_pawns[i]] = actual_moves_pawn;    
+        possible_moves_pawn_black[position_pawns[i]] = actual_moves_pawn;    
     }
 }
 
 void check_pos_knight(Piece &white_p, Piece &black_p){
     // white knights
-    U64 position_knights[64];
+    int position_knights[64];
     for(int i = 0; i < 64; i++){
-        position_knights[i] = 0ULL;
+        position_knights[i] = 0;
     }
     int count_knights = 0;
     for(int i = 0; i < 64; i++){
@@ -340,7 +346,7 @@ void check_pos_knight(Piece &white_p, Piece &black_p){
     }
     // black knights
     for(int i = 0; i < 64; i++){
-        position_knights[i] = 0ULL;
+        position_knights[i] = 0;
     }
     count_knights = 0;
     for(int i = 0; i < 64; i++){
@@ -353,13 +359,13 @@ void check_pos_knight(Piece &white_p, Piece &black_p){
     for(int i = 0; i < count_knights; i++){
         U64 actual_moves_knight = knight_attack[position_knights[i]];
         actual_moves_knight &= ~bitboards[1];
-        possible_moves_knight_white[position_knights[i]] = actual_moves_knight;    
+        possible_moves_knight_black[position_knights[i]] = actual_moves_knight;    
     }
 }
 
 void check_pos_king(Piece &white_p, Piece &black_p){
     // white king
-    U64 position_king = 0ULL;
+    int position_king = 0;
     for(int i = 0; i < 64; i++){
         U64 square_pos = (1ULL << i);
         if(white_p.King & square_pos){
@@ -371,7 +377,7 @@ void check_pos_king(Piece &white_p, Piece &black_p){
     actual_moves_king &= ~bitboards[0];
     possible_moves_king_white[position_king] = actual_moves_king;    
     // black kings
-    position_king = 0ULL;
+    position_king = 0;
     for(int i = 0; i < 64; i++){
         U64 square_pos = (1ULL << i);
         if(black_p.King & square_pos){
@@ -381,7 +387,7 @@ void check_pos_king(Piece &white_p, Piece &black_p){
     }
     actual_moves_king = king_attack[position_king];
     actual_moves_king &= ~bitboards[1];
-    possible_moves_king_white[position_king] = actual_moves_king;  
+    possible_moves_king_black[position_king] = actual_moves_king;  
 }
 
 
