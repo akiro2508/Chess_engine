@@ -15,15 +15,15 @@ extern U64 possible_moves_knight_black[64];
 extern U64 possible_moves_king_white[64];
 extern U64 possible_moves_king_black[64];
 
-U64 delete_pos_bishop(int square_pos, U64 actual_moves_bishop);
+U64 delete_pos_bishop(int square_pos, U64 actual_moves_bishop, int color);
 void check_pos_white_bishop(Piece &white_p);
 void check_pos_black_bishop(Piece &black_p);
 
-U64 delete_pos_rook(int square_pos, U64 actual_moves_bishop);
+U64 delete_pos_rook(int square_pos, U64 actual_moves_bishop, int color);
 void check_pos_white_rook(Piece &white_p);
 void check_pos_black_rook(Piece &black_p);
 
-U64 delete_pos_queen(int square_pos, U64 actual_moves_bishop);
+U64 delete_pos_queen(int square_pos, U64 actual_moves_bishop, int color);
 void check_pos_white_queen(Piece &white_p);
 void check_pos_black_queen(Piece &black_p);
 
