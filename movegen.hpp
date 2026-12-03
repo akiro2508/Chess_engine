@@ -30,3 +30,5 @@ void check_pos_black_queen(Piece &black_p);
 void check_pos_pawn(Piece &white_p, Piece &black_p);
 void check_pos_knight(Piece &white_p, Piece &black_p);
 void check_pos_king(Piece &white_p, Piece &black_p);
+
+void add_moves_pawn();

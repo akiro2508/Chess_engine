@@ -1,6 +1,7 @@
 #include <iostream>
 #include "types.hpp"
 #include "piece.hpp"
+#include "movegen.hpp"
 
 U64 bitboards[3];
 
@@ -36,6 +37,18 @@ void update_all_occupancy(Piece &white_p, Piece &black_p){
     bitboards[0] = get_white_occupancy(white_p);
     bitboards[1] = get_black_occupancy(black_p);
     bitboards[2] = get_both_occupancy(white_p, black_p);
+}
+
+void update_moves_pieces(Piece &white_p, Piece &black_p){
+    check_pos_white_bishop(white_p);
+    check_pos_black_bishop(black_p);
+    check_pos_white_rook(white_p);
+    check_pos_black_rook(black_p);
+    check_pos_white_queen(white_p);
+    check_pos_black_queen(black_p);
+    check_pos_pawn(white_p, black_p);
+    check_pos_knight(white_p, black_p);
+    check_pos_king(white_p, black_p);
 }
 
 void bitboard(U64 board){

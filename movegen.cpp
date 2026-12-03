@@ -459,4 +459,13 @@ void check_pos_king(Piece &white_p, Piece &black_p){
     possible_moves_king_black[position_king] = actual_moves_king;  
 }
 
-
+void add_moves_pawn(){
+    for(int i = 8; i < 16; i++){
+        possible_moves_pawn_black[i] |= (1ULL << (i + 8));
+        possible_moves_pawn_black[i] |= (1ULL << (i + 16)); 
+    }
+    for(int i = 48; i < 56; i++){
+        possible_moves_pawn_white[i] |= (1ULL << (i - 8));
+        possible_moves_pawn_white[i] |= (1ULL << (i - 16)); 
+    }
+}
