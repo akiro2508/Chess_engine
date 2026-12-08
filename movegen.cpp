@@ -140,7 +140,7 @@ U64 delete_pos_rook(int square_pos, U64 actual_moves_rook, int color){
     }
     j = square_pos - 1;
     flag = false;
-    while(j / 8 == square_pos / 8){
+    while(j >= 0 && j / 8 == square_pos / 8){
         if(flag && (actual_moves_rook & (1ULL << j))) actual_moves_rook ^= (1ULL << j);   
         if(!(actual_moves_rook & (1ULL << j))){ 
             if(!flag && bitboards[color] & (1ULL << j)){
@@ -152,7 +152,7 @@ U64 delete_pos_rook(int square_pos, U64 actual_moves_rook, int color){
     }
     j = square_pos + 1;
     flag = false;
-    while(j / 8 == square_pos / 8){
+    while(j >= 0 && j / 8 == square_pos / 8){
         if(flag && (actual_moves_rook & (1ULL << j))) actual_moves_rook ^= (1ULL << j);   
         if(!(actual_moves_rook & (1ULL << j))){ 
             if(!flag && bitboards[color] & (1ULL << j)){
@@ -235,7 +235,7 @@ U64 delete_pos_queen(int square_pos, U64 actual_moves_queen, int color){
     }
     j = square_pos - 1;
     flag = false;
-    while(j / 8 == square_pos / 8){
+    while(j >= 0 && j / 8 == square_pos / 8){
         if(flag && (actual_moves_queen & (1ULL << j))) actual_moves_queen ^= (1ULL << j);   
         if(!(actual_moves_queen & (1ULL << j))){ 
             if(!flag && bitboards[color] & (1ULL << j)){
@@ -247,7 +247,7 @@ U64 delete_pos_queen(int square_pos, U64 actual_moves_queen, int color){
     }
     j = square_pos + 1;
     flag = false;
-    while(j / 8 == square_pos / 8){
+    while(j >= 0 && j / 8 == square_pos / 8){
         if(flag && (actual_moves_queen & (1ULL << j))) actual_moves_queen ^= (1ULL << j);   
         if(!(actual_moves_queen & (1ULL << j))){ 
             if(!flag && bitboards[color] & (1ULL << j)){
@@ -460,12 +460,22 @@ void check_pos_king(Piece &white_p, Piece &black_p){
 }
 
 void add_moves_pawn(){
+    for(int i = 16; i < 56; i++){
+        possible_moves_pawn_black[i] |= (1ULL << (i + 8));
+    }
     for(int i = 8; i < 16; i++){
         possible_moves_pawn_black[i] |= (1ULL << (i + 8));
         possible_moves_pawn_black[i] |= (1ULL << (i + 16)); 
+    }
+    for(int i = 8; i < 56; i++){
+        if(i == 48) i += 8;
+        possible_moves_pawn_white[i] |= (1ULL << (i - 8));
     }
     for(int i = 48; i < 56; i++){
         possible_moves_pawn_white[i] |= (1ULL << (i - 8));
         possible_moves_pawn_white[i] |= (1ULL << (i - 16)); 
     }
 }
+
+
+

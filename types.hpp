@@ -1,6 +1,6 @@
 #pragma once
 
-#define U64 unsigned long long
+using U64 = u_int64_t;
 
 extern U64 bitboards[3];
 

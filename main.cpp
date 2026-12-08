@@ -18,11 +18,8 @@ int main(){
     attack_pos_queen();
     update_moves_pieces(white_p, black_p);
     add_moves_pawn();
-    for(int i = 8; i < 16; i++){
+    for(int i = 0; i < 64; i++){
         bitboard(possible_moves_pawn_black[i]);
-    }
-    for(int i = 48; i < 56; i++){
-        bitboard(possible_moves_pawn_white[i]);
     }
     return 0;
 }

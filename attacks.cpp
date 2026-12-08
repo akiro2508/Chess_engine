@@ -96,12 +96,12 @@ void attack_pos_rook(){
             j += 8;
         }
         j = i - 1;
-        while(j / 8 == i / 8){
+        while(j >= 0 && j / 8 == i / 8){
             rook_attack[i] |= (1ULL << j);
             j--;
         }
         j = i + 1;
-        while(j / 8 == i / 8){
+        while(j >= 0 && j / 8 == i / 8){
             rook_attack[i] |= (1ULL << j);
             j++;
         }
