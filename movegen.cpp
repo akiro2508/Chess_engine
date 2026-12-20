@@ -2,18 +2,18 @@
 #include "movegen.hpp"
 #include "attacks.hpp"
 
-U64 possible_moves_bishop_white[64];
-U64 possible_moves_bishop_black[64];
-U64 possible_moves_rook_white[64];
-U64 possible_moves_rook_black[64];
-U64 possible_moves_queen_white[64];
-U64 possible_moves_queen_black[64];
-U64 possible_moves_pawn_white[64];
-U64 possible_moves_pawn_black[64];
-U64 possible_moves_knight_white[64];
-U64 possible_moves_knight_black[64];
-U64 possible_moves_king_white[64];
-U64 possible_moves_king_black[64];
+std::vector <U64> possible_moves_bishop_white(64);
+std::vector <U64> possible_moves_bishop_black(64);
+std::vector <U64> possible_moves_rook_white(64);
+std::vector <U64> possible_moves_rook_black(64);
+std::vector <U64> possible_moves_queen_white(64);
+std::vector <U64> possible_moves_queen_black(64);
+std::vector <U64> possible_moves_pawn_white(64);
+std::vector <U64> possible_moves_pawn_black(64);
+std::vector <U64> possible_moves_knight_white(64);
+std::vector <U64> possible_moves_knight_black(64);
+std::vector <U64> possible_moves_king_white(64);
+std::vector <U64> possible_moves_king_black(64);
 
 U64 delete_pos_bishop(int square_pos, U64 actual_moves_bishop, int color){
     int j = square_pos - 9, last = square_pos % 8;
@@ -459,23 +459,6 @@ void check_pos_king(Piece &white_p, Piece &black_p){
     possible_moves_king_black[position_king] = actual_moves_king;  
 }
 
-void add_moves_pawn(){
-    for(int i = 16; i < 56; i++){
-        possible_moves_pawn_black[i] |= (1ULL << (i + 8));
-    }
-    for(int i = 8; i < 16; i++){
-        possible_moves_pawn_black[i] |= (1ULL << (i + 8));
-        possible_moves_pawn_black[i] |= (1ULL << (i + 16)); 
-    }
-    for(int i = 8; i < 56; i++){
-        if(i == 48) i += 8;
-        possible_moves_pawn_white[i] |= (1ULL << (i - 8));
-    }
-    for(int i = 48; i < 56; i++){
-        possible_moves_pawn_white[i] |= (1ULL << (i - 8));
-        possible_moves_pawn_white[i] |= (1ULL << (i - 16)); 
-    }
-}
 
 
 

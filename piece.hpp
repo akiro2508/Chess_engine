@@ -21,12 +21,23 @@ public:
 };
 
 void board_start_positions(Piece &white_p, Piece &black_p);
+
 U64 get_white_occupancy(Piece &white_p);
 U64 get_black_occupancy(Piece &black_p);
 U64 get_both_occupancy(Piece &white_p, Piece &black_p);
+
 void update_all_occupancy(Piece &white_p, Piece &black_p);
 
 void update_moves_pieces(Piece &white_p, Piece &black_p);
+
+U64 define_white_piece(Piece &white_p, int cur_square);
+U64 define_black_piece(Piece &black_p, int cur_square);
+
+std::vector <U64> define_piece_PMW(Piece &white_p, U64 defined_piece);
+std::vector <U64> define_piece_PMB(Piece &black_p, U64 defined_piece);
+
+int make_move_white(Piece &white_p, Piece &black_p, int cur_square, int next_square);
+int make_move_black(Piece &white_p, Piece &black_p, int cur_square, int next_square);
 
 extern U64 bitboards[3];
 void bitboard(U64 board);

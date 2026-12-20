@@ -17,7 +17,7 @@ int main(){
     attack_pos_rook();
     attack_pos_queen();
     update_moves_pieces(white_p, black_p);
-    add_moves_pawn();
+    
     for(int i = 0; i < 64; i++){
         bitboard(possible_moves_pawn_black[i]);
     }

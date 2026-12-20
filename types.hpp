@@ -1,6 +1,9 @@
 #pragma once
+#include <cstdint>
+#include <map>
+#include <vector>
 
-using U64 = u_int64_t;
+using U64 = uint64_t;
 
 extern U64 bitboards[3];
 
