@@ -15,6 +15,28 @@ std::vector <U64> possible_moves_knight_black(64);
 std::vector <U64> possible_moves_king_white(64);
 std::vector <U64> possible_moves_king_black(64);
 
+std::map <U64, int> count_moves_pawn_white;
+std::map <U64, int> count_moves_pawn_black;
+
+void init_cnt_moves_pawn(Piece &white_p, Piece &black_p){
+    U64 last = white_p.Pawn;
+    int cnt = __builtin_ctzll(white_p.Pawn);
+    while(last){
+        U64 pos_square = (1ULL << cnt);
+        count_moves_pawn_white[pos_square] = 0;
+        last &= last - 1;
+        cnt = __builtin_ctzll(last);
+    }
+    last = black_p.Pawn;
+    cnt = __builtin_ctzll(black_p.Pawn);
+    while(last){
+        int pos_square = (1ULL << cnt);
+        count_moves_pawn_black[pos_square] = 0;
+        last &= last - 1;
+        cnt = __builtin_ctzll(last);
+    }
+}
+
 U64 delete_pos_bishop(int square_pos, U64 actual_moves_bishop, int color){
     int j = square_pos - 9, last = square_pos % 8;
     bool flag = false;
@@ -357,7 +379,7 @@ void check_pos_black_queen(Piece &black_p){
 }
 
 void check_pos_pawn(Piece &white_p, Piece &black_p){
-    // white pawns
+    // WHITE PAWNS
     int position_pawns[64];
     for(int i = 0; i < 64; i++){
         position_pawns[i] = 0;
@@ -375,7 +397,24 @@ void check_pos_pawn(Piece &white_p, Piece &black_p){
         actual_moves_pawn &= ~bitboards[0];
         possible_moves_pawn_white[position_pawns[i]] = actual_moves_pawn;    
     }
-    // black pawns
+    U64 last = white_p.Pawn;
+    int cnt = __builtin_ctzll(white_p.Pawn);
+    while(last){
+        U64 pos_square = (1ULL << cnt);
+        if(count_moves_pawn_white[pos_square] == 0){
+            U64 next_pos_square = (1ULL << (cnt - 8));
+            if(!(next_pos_square & bitboards[2])){
+                possible_moves_pawn_white[cnt] |= next_pos_square;
+                next_pos_square = (1ULL << (cnt - 16));
+                if(!(next_pos_square & bitboards[2])){
+                    possible_moves_pawn_white[cnt] |= next_pos_square;
+                }
+            }   
+        }
+        last &= last - 1;
+        cnt = __builtin_ctzll(last);
+    }
+    // BLACK PAWNS
     for(int i = 0; i < 64; i++){
         position_pawns[i] = 0;
     }
@@ -391,6 +430,23 @@ void check_pos_pawn(Piece &white_p, Piece &black_p){
         U64 actual_moves_pawn = pawn_attack[1][position_pawns[i]];
         actual_moves_pawn &= ~bitboards[1];
         possible_moves_pawn_black[position_pawns[i]] = actual_moves_pawn;    
+    }
+    last = black_p.Pawn;
+    cnt = __builtin_ctzll(black_p.Pawn);
+    while(last){
+        U64 pos_square = (1ULL << cnt);
+        if(count_moves_pawn_black[pos_square] == 0){
+            U64 next_pos_square = (1ULL << (cnt + 8));
+            if(!(next_pos_square & bitboards[2])){
+                possible_moves_pawn_black[cnt] |= next_pos_square;
+                next_pos_square = (1ULL << (cnt + 16));
+                if(!(next_pos_square & bitboards[2])){
+                    possible_moves_pawn_black[cnt] |= next_pos_square;
+                }
+            }   
+        }
+        last &= last - 1;
+        cnt = __builtin_ctzll(last);
     }
 }
 

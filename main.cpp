@@ -4,7 +4,7 @@
 #include "attacks.hpp"
 #include "movegen.hpp"
 
-int main(){
+void starting_scheme(){
     Piece white_p, black_p;
     board_start_positions(white_p, black_p);
     bitboards[0] = get_white_occupancy(white_p);
@@ -16,9 +16,13 @@ int main(){
     attack_pos_bishop();
     attack_pos_rook();
     attack_pos_queen();
+    init_cnt_moves_pawn(white_p, black_p);
     update_moves_pieces(white_p, black_p);
-    
-    for(int i = 0; i < 64; i++){
+}
+
+int main(){
+    starting_scheme();
+    for(int i = 8; i < 16; i++){
         bitboard(possible_moves_pawn_black[i]);
     }
     return 0;

@@ -2,21 +2,23 @@
 #include "types.hpp"
 #include "piece.hpp"
 
-extern std::vector <U64> possible_moves_bishop_white(64);
-extern std::vector <U64> possible_moves_bishop_black(64);
-extern std::vector <U64> possible_moves_rook_white(64);
-extern std::vector <U64> possible_moves_rook_black(64);
-extern std::vector <U64> possible_moves_queen_white(64);
-extern std::vector <U64> possible_moves_queen_black(64);
-extern std::vector <U64> possible_moves_pawn_white(64);
-extern std::vector <U64> possible_moves_pawn_black(64);
-extern std::vector <U64> possible_moves_knight_white(64);
-extern std::vector <U64> possible_moves_knight_black(64);
-extern std::vector <U64> possible_moves_king_white(64);
-extern std::vector <U64> possible_moves_king_black(64);
+extern std::vector <U64> possible_moves_bishop_white;
+extern std::vector <U64> possible_moves_bishop_black;
+extern std::vector <U64> possible_moves_rook_white;
+extern std::vector <U64> possible_moves_rook_black;
+extern std::vector <U64> possible_moves_queen_white;
+extern std::vector <U64> possible_moves_queen_black;
+extern std::vector <U64> possible_moves_pawn_white;
+extern std::vector <U64> possible_moves_pawn_black;
+extern std::vector <U64> possible_moves_knight_white;
+extern std::vector <U64> possible_moves_knight_black;
+extern std::vector <U64> possible_moves_king_white;
+extern std::vector <U64> possible_moves_king_black;
 
 extern std::map <U64, int> count_moves_pawn_white;
 extern std::map <U64, int> count_moves_pawn_black;
+
+void init_cnt_moves_pawn(Piece &white_p, Piece &black_p);
 
 U64 delete_pos_bishop(int square_pos, U64 actual_moves_bishop, int color);
 void check_pos_white_bishop(Piece &white_p);
