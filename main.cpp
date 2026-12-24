@@ -4,8 +4,7 @@
 #include "attacks.hpp"
 #include "movegen.hpp"
 
-void starting_scheme(){
-    Piece white_p, black_p;
+void starting_scheme(Piece &white_p, Piece &black_p){
     board_start_positions(white_p, black_p);
     bitboards[0] = get_white_occupancy(white_p);
     bitboards[1] = get_black_occupancy(black_p);
@@ -18,12 +17,82 @@ void starting_scheme(){
     attack_pos_queen();
     init_cnt_moves_pawn(white_p, black_p);
     update_moves_pieces(white_p, black_p);
+    update_all_occupancy(white_p, black_p);
+}
+
+void display_board(Piece &white_p, Piece &black_p){
+    std::cout << "  a b c d e f g h" << std:: endl;
+    for(int i = 0; i < 8; i++){
+        std::cout << 8 - i << " ";
+        for(int j = 0; j < 8; j++){
+            U64 square = (1ULL << (i * 8 + j));
+            if(square & white_p.King){
+                std::cout << "K";
+            }
+            if(square & white_p.Queen){
+                std::cout << "Q";
+            }
+            if(square & white_p.Knight){
+                std::cout << "N";
+            }
+            if(square & white_p.Bishop){
+                std::cout << "B";
+            }
+            if(square & white_p.Rook){
+                std::cout << "R";
+            }
+            if(square & white_p.Pawn){
+                std::cout << "P";
+            }
+            if(square & black_p.King){
+                std::cout << "k";
+            }
+            if(square & black_p.Queen){
+                std::cout << "q";
+            }
+            if(square & black_p.Knight){
+                std::cout << "n";
+            }
+            if(square & black_p.Bishop){
+                std::cout << "b";
+            }
+            if(square & black_p.Rook){
+                std::cout << "r";
+            }
+            if(square & black_p.Pawn){
+                std::cout << "p";
+            }
+            if(!(square & bitboards[2])){
+                std::cout << ".";
+            }
+            std::cout << " ";
+        }
+        std::cout << std::endl;
+    }
 }
 
 int main(){
-    starting_scheme();
-    for(int i = 8; i < 16; i++){
-        bitboard(possible_moves_pawn_black[i]);
+    Piece white_p, black_p;
+    starting_scheme(white_p, black_p);
+    display_board(white_p, black_p);
+    int game = 1, turn = 0;
+    while(game){
+        std::cout << "Turn: ";
+        if(!turn) std::cout << "white";
+        else std::cout << "black";
+        std::cout << std::endl;
+        std::string chfrom, chto;
+        std::cin >> chfrom >> chto;
+        if(chfrom == "end") break;
+        int from = (8 - (chfrom[1] - '0')) * 8 + (chfrom[0] - 'a');
+        int to = (8 - (chto[1] - '0')) * 8 + (chto[0] - 'a');
+        if(!turn){
+            make_move_white(white_p, black_p, from, to);
+        }else{
+            make_move_black(white_p, black_p, from, to);
+        }
+        display_board(white_p, black_p);
+        turn = !turn;
     }
     return 0;
 }

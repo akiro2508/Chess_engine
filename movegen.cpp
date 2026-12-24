@@ -39,9 +39,9 @@ void init_cnt_moves_pawn(Piece &white_p, Piece &black_p){
 
 U64 define_color_King(Piece &white_p, Piece &black_p, int color){
     if(color == 1){
-        return black_p.King;
+        return white_p.King;
     }
-    return white_p.King;
+    return black_p.King;
 }
 
 U64 delete_pos_bishop(Piece &white_p, Piece &black_p, int square_pos, U64 actual_moves_bishop, bool color, bool through_king){
@@ -428,16 +428,14 @@ void check_pos_pawn(Piece &white_p, Piece &black_p){
     int cnt = __builtin_ctzll(white_p.Pawn);
     while(last){
         U64 pos_square = (1ULL << cnt);
-        if(count_moves_pawn_white[pos_square] == 0){
-            U64 next_pos_square = (1ULL << (cnt - 8));
-            if(!(next_pos_square & bitboards[2])){
+        U64 next_pos_square = (1ULL << (cnt - 8));
+        if(!(next_pos_square & bitboards[2])){
+            possible_moves_pawn_white[cnt] |= next_pos_square;
+            next_pos_square = (1ULL << (cnt - 16));
+            if(!(next_pos_square & bitboards[2]) && count_moves_pawn_white[pos_square] == 0){
                 possible_moves_pawn_white[cnt] |= next_pos_square;
-                next_pos_square = (1ULL << (cnt - 16));
-                if(!(next_pos_square & bitboards[2])){
-                    possible_moves_pawn_white[cnt] |= next_pos_square;
-                }
-            }   
-        }
+            }
+        }   
         last &= last - 1;
         cnt = __builtin_ctzll(last);
     }
@@ -463,16 +461,14 @@ void check_pos_pawn(Piece &white_p, Piece &black_p){
     cnt = __builtin_ctzll(black_p.Pawn);
     while(last){
         U64 pos_square = (1ULL << cnt);
-        if(count_moves_pawn_black[pos_square] == 0){
-            U64 next_pos_square = (1ULL << (cnt + 8));
-            if(!(next_pos_square & bitboards[2])){
+        U64 next_pos_square = (1ULL << (cnt + 8));
+        if(!(next_pos_square & bitboards[2])){
+            possible_moves_pawn_black[cnt] |= next_pos_square;
+            next_pos_square = (1ULL << (cnt + 16));
+            if(!(next_pos_square & bitboards[2]) && count_moves_pawn_black[pos_square] == 0){
                 possible_moves_pawn_black[cnt] |= next_pos_square;
-                next_pos_square = (1ULL << (cnt + 16));
-                if(!(next_pos_square & bitboards[2])){
-                    possible_moves_pawn_black[cnt] |= next_pos_square;
-                }
-            }   
-        }
+            }
+        }   
         last &= last - 1;
         cnt = __builtin_ctzll(last);
     }
@@ -520,19 +516,19 @@ U64 block_move_king_white(Piece &white_p, Piece &black_p, U64 actual_moves_king)
     U64 last = black_p.Bishop;
     while(last){
         int pos_square = __builtin_ctzll(last);
-        actual_moves_king &= ~delete_pos_bishop(white_p, black_p, pos_square, possible_moves_bishop_black[last], 1, 1);
+        actual_moves_king &= ~delete_pos_bishop(white_p, black_p, pos_square, bishop_attack[pos_square], 1, 1);
         last &= last - 1;
     }
     last = black_p.Rook;
     while(last){
         int pos_square = __builtin_ctzll(last);
-        actual_moves_king &= ~delete_pos_rook(white_p, black_p, pos_square, possible_moves_rook_black[last], 1, 1);
+        actual_moves_king &= ~delete_pos_rook(white_p, black_p, pos_square, rook_attack[pos_square], 1, 1);
         last &= last - 1;
     }
     last = black_p.Queen;
     while(last){
         int pos_square = __builtin_ctzll(last);
-        actual_moves_king &= ~delete_pos_queen(white_p, black_p, pos_square, possible_moves_queen_black[last], 1, 1);
+        actual_moves_king &= ~delete_pos_queen(white_p, black_p, pos_square, queen_attack[pos_square], 1, 1);
         last &= last - 1;
     }
     last = black_p.Knight;
@@ -560,19 +556,19 @@ U64 block_move_king_black(Piece &white_p, Piece &black_p, U64 actual_moves_king)
     U64 last = white_p.Bishop;
     while(last){
         int pos_square = __builtin_ctzll(last);
-        actual_moves_king &= ~delete_pos_bishop(white_p, black_p, pos_square, possible_moves_bishop_white[last], 0, 1);
+        actual_moves_king &= ~delete_pos_bishop(white_p, black_p, pos_square, bishop_attack[pos_square], 0, 1);
         last &= last - 1;
     }
     last = white_p.Rook;
     while(last){
         int pos_square = __builtin_ctzll(last);
-        actual_moves_king &= ~delete_pos_rook(white_p, black_p, pos_square, possible_moves_rook_white[last], 0, 1);
+        actual_moves_king &= ~delete_pos_rook(white_p, black_p, pos_square, rook_attack[pos_square], 0, 1);
         last &= last - 1;
     }
     last = white_p.Queen;
     while(last){
         int pos_square = __builtin_ctzll(last);
-        actual_moves_king &= ~delete_pos_queen(white_p, black_p, pos_square, possible_moves_queen_white[last], 0, 1);
+        actual_moves_king &= ~delete_pos_queen(white_p, black_p, pos_square, queen_attack[pos_square], 0, 1);
         last &= last - 1;
     }
     last = white_p.Knight;
