@@ -20,17 +20,17 @@ extern std::map <U64, int> count_moves_pawn_black;
 
 void init_cnt_moves_pawn(Piece &white_p, Piece &black_p);
 
-U64 delete_pos_bishop(int square_pos, U64 actual_moves_bishop, int color);
-void check_pos_white_bishop(Piece &white_p);
-void check_pos_black_bishop(Piece &black_p);
+U64 delete_pos_bishop(Piece &white_p, Piece &black_p, int square_pos, U64 actual_moves_bishop, bool color, bool through_king);
+void check_pos_white_bishop(Piece &white_p, Piece &black_p);
+void check_pos_black_bishop(Piece &white_p, Piece &black_p);
 
-U64 delete_pos_rook(int square_pos, U64 actual_moves_bishop, int color);
-void check_pos_white_rook(Piece &white_p);
-void check_pos_black_rook(Piece &black_p);
+U64 delete_pos_rook(Piece &white_p, Piece &black_p, int square_pos, U64 actual_moves_bishop, bool color, bool through_king);
+void check_pos_white_rook(Piece &white_p, Piece &black_p);
+void check_pos_black_rook(Piece &white_p, Piece &black_p);
 
-U64 delete_pos_queen(int square_pos, U64 actual_moves_bishop, int color);
-void check_pos_white_queen(Piece &white_p);
-void check_pos_black_queen(Piece &black_p);
+U64 delete_pos_queen(Piece &white_p, Piece &black_p, int square_pos, U64 actual_moves_bishop, bool color, bool through_king);
+void check_pos_white_queen(Piece &white_p, Piece &black_p);
+void check_pos_black_queen(Piece &white_p, Piece &black_p);
 
 void check_pos_pawn(Piece &white_p, Piece &black_p);
 void check_pos_knight(Piece &white_p, Piece &black_p);

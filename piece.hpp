@@ -30,8 +30,8 @@ void update_all_occupancy(Piece &white_p, Piece &black_p);
 
 void update_moves_pieces(Piece &white_p, Piece &black_p);
 
-U64 define_white_piece(Piece &white_p, int cur_square);
-U64 define_black_piece(Piece &black_p, int cur_square);
+U64* define_white_piece(Piece &white_p, int cur_square);
+U64* define_black_piece(Piece &black_p, int cur_square);
 
 std::vector <U64> define_piece_PMW(Piece &white_p, U64 defined_piece);
 std::vector <U64> define_piece_PMB(Piece &black_p, U64 defined_piece);
