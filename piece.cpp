@@ -82,7 +82,7 @@ U64* define_black_piece(Piece &black_p, int cur_square){
     }else if(black_p.Rook & (1ULL << cur_square)){
         return &black_p.Rook;
     }
-    return 0;
+    return nullptr;
 }
 
 std::vector <U64> define_piece_PMW(Piece &white_p, U64 defined_piece){

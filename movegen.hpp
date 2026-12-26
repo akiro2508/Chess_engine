@@ -33,6 +33,9 @@ void check_pos_white_queen(Piece &white_p, Piece &black_p);
 void check_pos_black_queen(Piece &white_p, Piece &black_p);
 
 void check_pos_pawn(Piece &white_p, Piece &black_p);
+
 void check_pos_knight(Piece &white_p, Piece &black_p);
+
 void check_pos_king(Piece &white_p, Piece &black_p);
 
+bool in_check(Piece &white_p, Piece &black_p);

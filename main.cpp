@@ -82,17 +82,27 @@ int main(){
         else std::cout << "black";
         std::cout << std::endl;
         std::string chfrom, chto;
-        std::cin >> chfrom >> chto;
+        std::cin >> chfrom;
         if(chfrom == "end") break;
+        std::cin >> chto;
         int from = (8 - (chfrom[1] - '0')) * 8 + (chfrom[0] - 'a');
         int to = (8 - (chto[1] - '0')) * 8 + (chto[0] - 'a');
         if(!turn){
-            make_move_white(white_p, black_p, from, to);
+            bool legal_move = make_move_white(white_p, black_p, from, to);
+            if(!legal_move){ 
+                std::cout<< "llegal move. Please try again." << std::endl;
+                continue;
+            }
+            turn = !turn;
         }else{
-            make_move_black(white_p, black_p, from, to);
+            bool legal_move = make_move_black(white_p, black_p, from, to);
+            if(!legal_move){ 
+                std::cout<< "llegal move. Please try again." << std::endl;
+                continue;
+            }
+            turn = !turn;
         }
         display_board(white_p, black_p);
-        turn = !turn;
     }
     return 0;
 }
