@@ -36,8 +36,8 @@ U64* define_black_piece(Piece &black_p, int cur_square);
 std::vector <U64> define_piece_PMW(Piece &white_p, U64 defined_piece);
 std::vector <U64> define_piece_PMB(Piece &black_p, U64 defined_piece);
 
-int make_move_white(Piece &white_p, Piece &black_p, int cur_square, int next_square);
-int make_move_black(Piece &white_p, Piece &black_p, int cur_square, int next_square);
+bool make_move_white(Piece &white_p, Piece &black_p, int cur_square, int next_square, U64 in_check);
+bool make_move_black(Piece &white_p, Piece &black_p, int cur_square, int next_square, U64 in_check);
 
 extern U64 bitboards[3];
 void bitboard(U64 board);

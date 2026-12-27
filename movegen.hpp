@@ -38,4 +38,4 @@ void check_pos_knight(Piece &white_p, Piece &black_p);
 
 void check_pos_king(Piece &white_p, Piece &black_p);
 
-bool in_check(Piece &white_p, Piece &black_p);
+U64 in_check(Piece &white_p, Piece &black_p, int cur_square, bool color);

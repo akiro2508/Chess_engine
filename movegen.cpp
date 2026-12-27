@@ -607,6 +607,103 @@ void check_pos_king(Piece &white_p, Piece &black_p){
     possible_moves_king_black[position_king] = actual_moves_king;  
 }
 
+U64 ray_check_bishop(Piece &white_p, Piece &black_p, int cur_square, bool color){
+    U64 bishop;
+    std::vector <U64> possible_moves_bishop;
+    if(!color){ 
+        bishop = white_p.Bishop;
+        possible_moves_bishop = possible_moves_bishop_white;
+    }else{ 
+        bishop = black_p.Bishop;
+        possible_moves_bishop = possible_moves_bishop_black;
+    } 
+    int row_cur = cur_square / 8;
+    int column_cur = cur_square % 8;
+    for(int i = 0; i < 4; i++){
+        U64 ray_attack = 0ULL;
+        int row = row_cur + dx_bishop[i];
+        int column = column_cur + dy_bishop[i];
+        while(row >= 0 && row < 8 && column >= 0 && column <= 8){
+            int square = row * 8 + column;
+            U64 bit_square = (1ULL << square);
+            if(possible_moves_bishop[square]) ray_attack |= bit_square;
+            if(bit_square & bishop){
+                ray_attack |= bit_square;
+                return ray_attack;    
+            }
+        }
+    }
+    return 0ULL;
+}
+
+U64 ray_check_rook(Piece &white_p, Piece &black_p, int cur_square, bool color){
+    U64 rook;
+    std::vector <U64> possible_moves_rook;
+    if(!color){ 
+        rook = white_p.Rook;
+        possible_moves_rook = possible_moves_rook_white;
+    }else{ 
+        rook = black_p.Rook;
+        possible_moves_rook = possible_moves_rook_black;
+    } 
+    int row_cur = cur_square / 8;
+    int column_cur = cur_square % 8;
+    for(int i = 0; i < 4; i++){
+        U64 ray_attack = 0ULL;
+        int row = row_cur + dx_rook[i];
+        int column = column_cur + dy_rook[i];
+        while(row >= 0 && row < 8 && column >= 0 && column <= 8){
+            int square = row * 8 + column;
+            U64 bit_square = (1ULL << square);
+            if(possible_moves_rook[square]) ray_attack |= bit_square;
+            if(bit_square & rook){
+                ray_attack |= bit_square;
+                return ray_attack;    
+            }
+        }
+    }
+    return 0ULL;
+}
+
+U64 ray_check_queen(Piece &white_p, Piece &black_p, int cur_square, bool color){
+    U64 queen;
+    std::vector <U64> possible_moves_queen;
+    if(!color){ 
+        queen = white_p.Queen;
+        possible_moves_queen = possible_moves_queen_white;
+    }else{ 
+        queen = black_p.Queen;
+        possible_moves_queen = possible_moves_queen_black;
+    } 
+    int row_cur = cur_square / 8;
+    int column_cur = cur_square % 8;
+    for(int i = 0; i < 8; i++){
+        U64 ray_attack = 0ULL;
+        int row = row_cur + dx_queen[i];
+        int column = column_cur + dy_queen[i];
+        while(row >= 0 && row < 8 && column >= 0 && column <= 8){
+            int square = row * 8 + column;
+            U64 bit_square = (1ULL << square);
+            if(possible_moves_queen[square]) ray_attack |= bit_square;
+            if(bit_square & queen){
+                ray_attack |= bit_square;
+                return ray_attack;    
+            }
+        }
+    }
+    return 0ULL;
+}
+
+U64 check(Piece &white_p, Piece &black_p, int cur_square, bool color){
+    U64 rays_attack = 0ULL;
+    U64 ray_bishop = ray_check_bishop(white_p, black_p, cur_square, !color);
+    U64 ray_rook = ray_check_rook(white_p, black_p, cur_square, !color);
+    U64 ray_queen = ray_check_queen(white_p, black_p, cur_square, !color);
+    if(ray_bishop) rays_attack |= ray_bishop;
+    if(ray_rook) rays_attack |= ray_rook;
+    if(ray_queen) rays_attack |= ray_queen;
+    return rays_attack;
+}
 
 
 

@@ -105,10 +105,15 @@ std::vector <U64> define_piece_PMB(Piece &black_p, U64 defined_piece){
     return {0};
 }
 
-int make_move_white(Piece &white_p, Piece &black_p, int cur_square, int next_square){
+// defined_piece_Possible_Moves_White/Black PMW/PMB
+
+bool make_move_white(Piece &white_p, Piece &black_p, int cur_square, int next_square, U64 in_check){
     U64* defined_white_piece = define_white_piece(white_p, cur_square);
     if(!defined_white_piece) return 0;
     std::vector <U64> defined_piece_PMW = define_piece_PMW(white_p, *defined_white_piece);
+    if(in_check){
+        defined_piece_PMW[cur_square] &= in_check;
+    }
     if(defined_piece_PMW[cur_square] & (1ULL << next_square)){
         if(*defined_white_piece == white_p.Pawn){
             count_moves_pawn_white[(1ULL << next_square)] = count_moves_pawn_white[(1ULL << cur_square)] + 1;
@@ -127,10 +132,15 @@ int make_move_white(Piece &white_p, Piece &black_p, int cur_square, int next_squ
     return 0;
 }
 
-int make_move_black(Piece &white_p, Piece &black_p, int cur_square, int next_square){
+// defined_piece_Possible_Moves_White/Black PMW/PMB
+
+bool make_move_black(Piece &white_p, Piece &black_p, int cur_square, int next_square, U64 in_check){
     U64* defined_black_piece = define_black_piece(black_p, cur_square);
     if(!defined_black_piece) return 0;
     std::vector <U64> defined_piece_PMB = define_piece_PMB(black_p, *defined_black_piece);
+    if(in_check){
+        defined_piece_PMB[cur_square] &= in_check;
+    }
     if(defined_piece_PMB[cur_square] & (1ULL << next_square)){
         if(*defined_black_piece == black_p.Pawn){
             count_moves_pawn_black[(1ULL << next_square)] = count_moves_pawn_black[(1ULL << cur_square)] + 1;

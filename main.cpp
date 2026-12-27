@@ -78,9 +78,19 @@ int main(){
     int game = 1, turn = 0;
     while(game){
         std::cout << "Turn: ";
-        if(!turn) std::cout << "white";
-        else std::cout << "black";
+        int king_square;
+        if(!turn){
+            std::cout << "white";
+            king_square = __builtin_ctzll(white_p.King);
+        }else{ 
+            std::cout << "black";
+            king_square = __builtin_ctzll(black_p.King);
+        }
         std::cout << std::endl;
+        U64 in_check = check(white_p, black_p, king_square, turn);
+        if(in_check){
+            std::cout << "Your king is in check" << std::endl;
+        }
         std::string chfrom, chto;
         std::cin >> chfrom;
         if(chfrom == "end") break;
@@ -88,14 +98,14 @@ int main(){
         int from = (8 - (chfrom[1] - '0')) * 8 + (chfrom[0] - 'a');
         int to = (8 - (chto[1] - '0')) * 8 + (chto[0] - 'a');
         if(!turn){
-            bool legal_move = make_move_white(white_p, black_p, from, to);
+            bool legal_move = make_move_white(white_p, black_p, from, to, in_check);
             if(!legal_move){ 
                 std::cout<< "llegal move. Please try again." << std::endl;
                 continue;
             }
             turn = !turn;
         }else{
-            bool legal_move = make_move_black(white_p, black_p, from, to);
+            bool legal_move = make_move_black(white_p, black_p, from, to, in_check);
             if(!legal_move){ 
                 std::cout<< "llegal move. Please try again." << std::endl;
                 continue;
