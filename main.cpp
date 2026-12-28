@@ -75,7 +75,8 @@ int main(){
     Piece white_p, black_p;
     starting_scheme(white_p, black_p);
     display_board(white_p, black_p);
-    int game = 1, turn = 0;
+    int game = 1;
+    bool turn = 0;
     while(game){
         std::cout << "Turn: ";
         int king_square;

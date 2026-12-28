@@ -623,7 +623,7 @@ U64 ray_check_bishop(Piece &white_p, Piece &black_p, int cur_square, bool color)
         U64 ray_attack = 0ULL;
         int row = row_cur + dx_bishop[i];
         int column = column_cur + dy_bishop[i];
-        while(row >= 0 && row < 8 && column >= 0 && column <= 8){
+        while(row >= 0 && row < 8 && column >= 0 && column < 8){
             int square = row * 8 + column;
             U64 bit_square = (1ULL << square);
             if(possible_moves_bishop[square]) ray_attack |= bit_square;
@@ -631,6 +631,8 @@ U64 ray_check_bishop(Piece &white_p, Piece &black_p, int cur_square, bool color)
                 ray_attack |= bit_square;
                 return ray_attack;    
             }
+            row += dx_bishop[i];
+            column += dy_bishop[i];
         }
     }
     return 0ULL;
@@ -652,7 +654,7 @@ U64 ray_check_rook(Piece &white_p, Piece &black_p, int cur_square, bool color){
         U64 ray_attack = 0ULL;
         int row = row_cur + dx_rook[i];
         int column = column_cur + dy_rook[i];
-        while(row >= 0 && row < 8 && column >= 0 && column <= 8){
+        while(row >= 0 && row < 8 && column >= 0 && column < 8){
             int square = row * 8 + column;
             U64 bit_square = (1ULL << square);
             if(possible_moves_rook[square]) ray_attack |= bit_square;
@@ -660,6 +662,8 @@ U64 ray_check_rook(Piece &white_p, Piece &black_p, int cur_square, bool color){
                 ray_attack |= bit_square;
                 return ray_attack;    
             }
+            row += dx_rook[i];
+            column += dy_rook[i];
         }
     }
     return 0ULL;
@@ -681,7 +685,7 @@ U64 ray_check_queen(Piece &white_p, Piece &black_p, int cur_square, bool color){
         U64 ray_attack = 0ULL;
         int row = row_cur + dx_queen[i];
         int column = column_cur + dy_queen[i];
-        while(row >= 0 && row < 8 && column >= 0 && column <= 8){
+        while(row >= 0 && row < 8 && column >= 0 && column < 8){
             int square = row * 8 + column;
             U64 bit_square = (1ULL << square);
             if(possible_moves_queen[square]) ray_attack |= bit_square;
@@ -689,6 +693,8 @@ U64 ray_check_queen(Piece &white_p, Piece &black_p, int cur_square, bool color){
                 ray_attack |= bit_square;
                 return ray_attack;    
             }
+            row += dx_queen[i];
+            column += dy_queen[i];
         }
     }
     return 0ULL;
