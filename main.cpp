@@ -96,19 +96,33 @@ int main(){
         std::cin >> chfrom;
         if(chfrom == "end") break;
         std::cin >> chto;
+        if((int)chfrom.size() != 2 || (int)chto.size() != 2){
+            std::cout<< "Illegal move. Please try again." << std::endl;
+            continue;
+        }
+        if(!(tolower(chfrom[0]) >= 'a' && tolower(chfrom[0]) <= 'z') || !(chfrom[1] >= '1' && chfrom[1] <= '9')){
+            std::cout<< "Illegal move. Please try again." << std::endl;
+            continue;
+        }
+        if(!(tolower(chto[0]) >= 'a' && tolower(chto[0]) <= 'z') || !(chto[1] >= '1' && chto[1] <= '9')){
+            std::cout<< "Illegal move. Please try again." << std::endl;
+            continue;
+        }
+        chfrom[0] = tolower(chfrom[0]);
+        chto[0] = tolower(chto[0]);
         int from = (8 - (chfrom[1] - '0')) * 8 + (chfrom[0] - 'a');
         int to = (8 - (chto[1] - '0')) * 8 + (chto[0] - 'a');
         if(!turn){
             bool legal_move = make_move_white(white_p, black_p, from, to, in_check);
             if(!legal_move){ 
-                std::cout<< "llegal move. Please try again." << std::endl;
+                std::cout<< "Illegal move. Please try again." << std::endl;
                 continue;
             }
             turn = !turn;
         }else{
             bool legal_move = make_move_black(white_p, black_p, from, to, in_check);
             if(!legal_move){ 
-                std::cout<< "llegal move. Please try again." << std::endl;
+                std::cout<< "Illegal move. Please try again." << std::endl;
                 continue;
             }
             turn = !turn;
