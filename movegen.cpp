@@ -617,6 +617,7 @@ U64 ray_check_bishop(Piece &white_p, Piece &black_p, int cur_square, bool color)
         bishop = black_p.Bishop;
         possible_moves_bishop = possible_moves_bishop_black;
     } 
+    U64 pos_bishop = __builtin_ctzll(bishop);
     int row_cur = cur_square / 8;
     int column_cur = cur_square % 8;
     for(int i = 0; i < 4; i++){
@@ -626,7 +627,9 @@ U64 ray_check_bishop(Piece &white_p, Piece &black_p, int cur_square, bool color)
         while(row >= 0 && row < 8 && column >= 0 && column < 8){
             int square = row * 8 + column;
             U64 bit_square = (1ULL << square);
-            if(possible_moves_bishop[square]) ray_attack |= bit_square;
+            if(possible_moves_bishop[pos_bishop] & bit_square){
+                 ray_attack |= bit_square;
+            }
             if(bit_square & bishop){
                 ray_attack |= bit_square;
                 return ray_attack;    
@@ -648,6 +651,7 @@ U64 ray_check_rook(Piece &white_p, Piece &black_p, int cur_square, bool color){
         rook = black_p.Rook;
         possible_moves_rook = possible_moves_rook_black;
     } 
+    U64 pos_rook = __builtin_ctzll(rook);
     int row_cur = cur_square / 8;
     int column_cur = cur_square % 8;
     for(int i = 0; i < 4; i++){
@@ -657,7 +661,9 @@ U64 ray_check_rook(Piece &white_p, Piece &black_p, int cur_square, bool color){
         while(row >= 0 && row < 8 && column >= 0 && column < 8){
             int square = row * 8 + column;
             U64 bit_square = (1ULL << square);
-            if(possible_moves_rook[square]) ray_attack |= bit_square;
+            if(possible_moves_rook[pos_rook] & bit_square){ 
+                ray_attack |= bit_square;
+            }
             if(bit_square & rook){
                 ray_attack |= bit_square;
                 return ray_attack;    
@@ -678,7 +684,8 @@ U64 ray_check_queen(Piece &white_p, Piece &black_p, int cur_square, bool color){
     }else{ 
         queen = black_p.Queen;
         possible_moves_queen = possible_moves_queen_black;
-    } 
+    }
+    U64 pos_queen = __builtin_ctzll(queen);
     int row_cur = cur_square / 8;
     int column_cur = cur_square % 8;
     for(int i = 0; i < 8; i++){
@@ -688,7 +695,9 @@ U64 ray_check_queen(Piece &white_p, Piece &black_p, int cur_square, bool color){
         while(row >= 0 && row < 8 && column >= 0 && column < 8){
             int square = row * 8 + column;
             U64 bit_square = (1ULL << square);
-            if(possible_moves_queen[square]) ray_attack |= bit_square;
+            if(possible_moves_queen[pos_queen] & bit_square){ 
+                ray_attack |= bit_square;
+            }
             if(bit_square & queen){
                 ray_attack |= bit_square;
                 return ray_attack;    
@@ -708,6 +717,8 @@ U64 check(Piece &white_p, Piece &black_p, int cur_square, bool color){
     if(ray_bishop) rays_attack |= ray_bishop;
     if(ray_rook) rays_attack |= ray_rook;
     if(ray_queen) rays_attack |= ray_queen;
+    // There is should be implemented pinned pieces
+    // bitboard(rays_attack);
     return rays_attack;
 }
 
